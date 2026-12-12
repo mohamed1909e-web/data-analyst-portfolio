@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المثلث القائم ونظرية فيثاغورس</title>
+<meta name="claude:search" content="فيديو تعليمي متحرك بالعربية عن المثلث القائم الزاوية ونظرية فيثاغورس، مع شرح صوتي بالعامية المصرية ورسوم متحركة للأضلاع والوتر ومثال 3 و4 و5. يشبه درس رياضيات مصور للطلاب.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fffaf0;--fg:#1d2a44;--card:#ffffff;--red:#d62839;--blue:#1b5fd1;--gold:#f4a300;--muted:#5b6578}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10162a;--fg:#f1f4fb;--card:#1b2440;--red:#ff6b7a;--blue:#6ea8ff;--gold:#ffc84a;--muted:#a7b1c7}}
+:root[data-theme="dark"]{--bg:#10162a;--fg:#f1f4fb;--card:#1b2440;--red:#ff6b7a;--blue:#6ea8ff;--gold:#ffc84a;--muted:#a7b1c7}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+body{padding:12px;max-width:760px;margin:auto}
+.stage{background:var(--card);border-radius:18px;padding:18px;min-height:430px;box-shadow:0 2px 14px rgba(0,0,0,.12);overflow-x:auto}
+h1{font-size:26px;margin:0 0 10px;color:var(--gold)}
+.line{font-size:20px;margin:8px 0;opacity:0;animation:in .7s forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+svg{width:100%;max-width:420px;display:block;margin:10px auto}
+.draw{stroke-dasharray:400;stroke-dashoffset:400;animation:d 1.6s forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+.fade{opacity:0;animation:in .8s forwards}
+.hyp{color:var(--red);font-weight:700}.leg{color:var(--blue);font-weight:700}
+.ctl{display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+button{font:inherit;font-size:17px;padding:10px 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button.alt{background:var(--muted)}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--muted);opacity:.4}.dots i.on{background:var(--gold);opacity:1}
+.sub{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="ctl">
+<button id="play">▶ ابدأ الفيديو</button>
+<button class="alt" id="prev">السابق</button>
+<button class="alt" id="next">التالي</button>
+</div>
+<div class="ctl"><select id="vs" style="font:inherit;padding:8px;border-radius:10px;max-width:100%"></select><label>السرعة <input type="range" id="rt" min="0.6" max="1.2" step="0.05" value="0.9"></label></div>
+<div class="dots" id="dots"></div>
+<div class="sub" id="sub"></div>
+<script>
+var A='<text x="52" y="38" font-size="26" fill="currentColor" text-anchor="end">أ</text>',
+B='<text x="52" y="226" font-size="26" fill="currentColor" text-anchor="end">ب</text>',
+C='<text x="312" y="226" font-size="26" fill="currentColor">ج</text>';
+function tri(o){o=o||{};
+var s='<svg viewBox="0 0 360 250">';
+s+='<line class="draw" x1="60" y1="40" x2="60" y2="200" stroke="'+(o.legs?'var(--blue)':'currentColor')+'" stroke-width="5"/>';
+s+='<line class="draw" x1="60" y1="200" x2="300" y2="200" stroke="'+(o.legs?'var(--blue)':'currentColor')+'" stroke-width="5"/>';
+s+='<line class="draw" x1="60" y1="40" x2="300" y2="200" stroke="'+(o.hyp?'var(--red)':'currentColor')+'" stroke-width="5"/>';
+if(o.sq)s+='<rect class="fade" x="60" y="176" width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="3"/><circle class="fade" cx="72" cy="188" r="3" fill="var(--gold)"/><text class="fade" x="92" y="170" font-size="18" fill="var(--gold)">90°</text>';
+if(o.abc)s+=A+B+C;
+if(o.lab)s+='<text class="fade" x="170" y="108" font-size="20" fill="var(--red)" transform="rotate(33 180 120)">الوتر</text><text class="fade" x="66" y="124" font-size="18" fill="var(--blue)">ضلع قائم</text><text class="fade" x="140" y="224" font-size="18" fill="var(--blue)">ضلع قائم</text>';
+if(o.num)s+='<text class="fade" x="30" y="125" font-size="22" fill="var(--blue)">3 سم</text><text class="fade" x="160" y="226" font-size="22" fill="var(--blue)">4 سم</text><text class="fade" x="190" y="100" font-size="24" fill="var(--red)" transform="rotate(33 200 110)">؟</text>';
+return s+'</svg>';}
+var L=function(a){return a.map(function(t,i){return '<div class="line" style="animation-delay:'+(i*1.4+.4)+'s">'+t+'</div>'}).join('')};
+var S=[
+{n:'السلام عليكم يا أبطال! إزيكم؟ النهارده هنتعلم درس جديد ومهم في الرياضيات، عن المثلث قائم الزاوية ونظرية فيثاغورس. تعالوا نبدأ!',
+h:'<h1>المثلث القائم الزاوية</h1>'+L(['ونظرية فيثاغورس','هل شفت زاوية زي ركن الكتاب أو ركن السبورة؟'])},
+{n:'في آخر الدرس هتبقى قادر تعرّف المثلث قائم الزاوية، وتحدد الزاوية القائمة، وتميز بين أضلاعه، وتحل مسائل بسيطة عليه.',
+h:'<h1>أهداف الدرس</h1>'+L(['١ - تعرّف المثلث قائم الزاوية','٢ - تحدد الزاوية القائمة','٣ - تميز بين أضلاعه','٤ - تحل مسائل بسيطة عليه'])},
+{n:'المثلث قائم الزاوية هو مثلث فيه زاوية واحدة قائمة، وقياسها ٩٠ درجة. يعني زي ركن الكتاب بالظبط. لو رسمنا مثلث أ ب ج، وكانت الزاوية ب تساوي ٩٠ درجة، يبقى المثلث قائم الزاوية عند ب.',
+h:'<h1>المثلث قائم الزاوية</h1>'+tri({sq:1,abc:1})+L(['زاوية واحدة قائمة = ٩٠°'])},
+{n:'عندنا ثلاثة أضلاع. الوتر: هو أطول ضلع، وبيقع قدام الزاوية القائمة. والضلعان القائمان هما اللي بيصنعوا الزاوية القائمة. خلي بالك يا بطل: الوتر دايماً أطول ضلع في المثلث قائم الزاوية.',
+h:'<h1>الأضلاع الثلاثة</h1>'+tri({sq:1,hyp:1,legs:1,lab:1})+L(['<span class="hyp">الوتر: أطول ضلع</span>','<span class="leg">الضلعان القائمان</span>'])},
+{n:'نظرية فيثاغورس بتقول: مربع طول الوتر يساوي مجموع مربعي طولي الضلعين القائمين.',
+h:'<h1>نظرية فيثاغورس</h1>'+L(['<span class="hyp">الوتر²</span> = <span class="leg">الضلع الأول²</span> + <span class="leg">الضلع الثاني²</span>','الوتر = √( الضلع الأول² + الضلع الثاني² )'])},
+{n:'مثال: معانا مثلث قائم الزاوية، طول الضلع الأول ٣ سم، وطول الضلع الثاني ٤ سم، والمطلوب إيجاد طول الوتر. هنستخدم نظرية فيثاغورس: الوتر تربيع يساوي ٣ تربيع زائد ٤ تربيع، يعني ٩ زائد ١٦، يساوي ٢٥. والوتر يساوي جذر ٢٥، يعني ٥ سم.',
+h:'<h1>مثال تطبيقي</h1>'+tri({sq:1,legs:1,num:1})+L(['ج² = ٣² + ٤²','= ٩ + ١٦ = ٢٥','<span class="hyp">الوتر = √٢٥ = ٥ سم</span>'])},
+{n:'إذن يا أبطال، عرفنا إن مربع طول الوتر يساوي مجموع مربعي طولي ضلعيه القائمين، وده هي نظرية فيثاغورس. تدريب: لو الضلعان القائمان ٦ سم و٨ سم، كام طول الوتر؟ فكّر وجاوب! مع السلامة.',
+h:'<h1>الخاتمة</h1>'+L(['<span class="hyp">الوتر² = الضلع² + الضلع²</span>','تدريب: ٦ سم و٨ سم، كام الوتر؟'])}
+];
+var i=0,auto=false,tm=null,st=document.getElementById('stage'),sub=document.getElementById('sub'),dots=document.getElementById('dots');
+S.forEach(function(){dots.appendChild(document.createElement('i'))});
+function arV(){try{return speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ar')===0}).sort(function(a,b){return (/natural|online/i.test(b.name)?1:0)-(/natural|online/i.test(a.name)?1:0)})}catch(e){return[]}}
+function fillV(){var s=document.getElementById('vs'),l=arV();s.innerHTML=l.length?l.map(function(v,k){return '<option value="'+k+'">'+v.name+'</option>'}).join(''):'<option>لا يوجد صوت عربي في جهازك</option>'}
+try{speechSynthesis.onvoiceschanged=fillV}catch(e){}fillV();
+function stopSp(){clearTimeout(tm);try{speechSynthesis.cancel()}catch(e){}}
+function show(k){i=Math.max(0,Math.min(S.length-1,k));st.innerHTML=S[i].h;sub.textContent=S[i].n;
+[].forEach.call(dots.children,function(d,j){d.className=j===i?'on':''});
+stopSp();if(!auto)return;
+var done=function(){clearTimeout(tm);tm=setTimeout(function(){if(i<S.length-1)show(i+1);else{auto=false;document.getElementById('play').textContent='▶ إعادة الفيديو'}},1200)};
+var ok=false;
+try{var u=new SpeechSynthesisUtterance(S[i].n);u.lang='ar-EG';u.rate=+document.getElementById('rt').value;
+var v=arV()[document.getElementById('vs').value|0];if(v)u.voice=v;
+u.onend=done;u.onerror=done;speechSynthesis.speak(u);ok=true;
+tm=setTimeout(function(){},0)}catch(e){}
+if(!ok)tm=setTimeout(done,S[i].n.length*80+2000);
+else{clearTimeout(tm);tm=setTimeout(function(){if(!speechSynthesis.speaking){done()}},3000)}}
+document.getElementById('play').onclick=function(){auto=true;this.textContent='⏸ جارٍ التشغيل';show(i>=S.length-1?0:i)};
+document.getElementById('next').onclick=function(){show(i+1)};
+document.getElementById('prev').onclick=function(){show(i-1)};
+show(0);
+</script>
+</body>
+</html>

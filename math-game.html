@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي الرياضيات</title>
+<meta name="claude:search" content="لعبة مسابقة رياضيات بين فريقين للإعدادي والثانوي. يختار الفريق سؤالًا من لوحة نقاط على شكل سبورة، ثم تظهر الإجابة وتُحسب النقاط.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3ee;--ink:#14382f;--board:#1f5446;--chalk:#f7f5e8;--a:#ffd166;--b:#8ecdf5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c18;--ink:#eef3ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1c18;--ink:#eef3ee;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;padding:16px}
+main{max-width:900px;margin:auto}
+h1{text-align:center;margin:0 0 12px;font-size:clamp(1.6rem,5vw,2.6rem)}
+button{font:inherit;font-weight:800;border:0;border-radius:10px;cursor:pointer;padding:10px 16px;background:var(--a);color:#14382f}
+button:focus-visible{outline:3px solid var(--b)}
+.teams{display:flex;gap:10px;margin-bottom:12px}
+.team{flex:1;text-align:center;border-radius:12px;padding:8px;background:var(--a);color:#14382f;font-weight:800;opacity:.5;border:4px solid transparent}
+.team:nth-child(2){background:var(--b)}
+.team.on{opacity:1;border-color:var(--ink)}
+.team b{display:block;font-size:2rem}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--board);color:var(--chalk);padding:12px;border-radius:14px;border:8px solid #9a6b3f}
+.board h2{margin:0;text-align:center;font-size:clamp(.8rem,2.5vw,1.2rem)}
+.board button{background:transparent;color:var(--chalk);border:2px dashed #f7f5e877;font-size:clamp(1.1rem,4vw,2rem);padding:16px 0}
+.board button:disabled{opacity:.2;cursor:default}
+#q{display:none;background:var(--board);color:var(--chalk);border:8px solid #9a6b3f;border-radius:14px;padding:24px;text-align:center}
+#text{font-size:clamp(1.4rem,4.5vw,2.4rem);font-weight:800}
+#ans{font-size:2rem;color:var(--a);min-height:3.2rem}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.foot{text-align:center;margin-top:12px}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#opts button{background:var(--chalk);font-size:clamp(1.1rem,3.5vw,1.6rem)}
+#opts button.good{background:#7ddc8a}
+#opts button.bad{background:#ff9a8f}
+.set{display:flex;gap:16px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+select{font:inherit;padding:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>تحدي الرياضيات ✏️</h1>
+<p class="row"><label>المؤقت: <select id="dur" style="font:inherit"><option value="0">بدون</option><option value="30" selected>٣٠ ثانية</option><option value="60">٦٠ ثانية</option><option value="90">٩٠ ثانية</option></select></label><span>١٠٠ سهل، ٢٠٠ متوسط، ٣٠٠ صعب</span></p>
+<div class="set"><label>المؤقت <select id="dur"><option value="0">بدون</option><option value="15">١٥ ثانية</option><option value="30" selected>٣٠ ثانية</option><option value="60">٦٠ ثانية</option><option value="90">٩٠ ثانية</option></select></label><label><input type="checkbox" id="mc" checked> اختيارات</label></div>
+<div class="teams"><div class="team">الفريق الأول<b>0</b></div><div class="team">الفريق الثاني<b>0</b></div></div>
+<div class="board" id="board"></div>
+<section id="q">
+<div id="info"></div><p id="text"></p><div id="time"></div><button id="more">+١٥ ثانية</button><div id="opts"></div><p id="ans" aria-live="polite"></p>
+<div class="row"><button id="more">+٣٠ ثانية</button><button id="show">إظهار الإجابة</button><button id="yes">إجابة صحيحة</button><button id="no">إجابة خاطئة</button><button id="next">متابعة</button></div>
+</section>
+<p class="foot" id="end"></p>
+<div class="foot"><button id="reset">لعبة جديدة</button></div>
+</main>
+<script>
+const bank={
+"الأعداد":[["٣ + ٤ × ٥ = ؟|٢٣|٣٥|١٢","٤٨ ÷ ٦ + ٢ = ؟|١٠|٦|١٦","صح أم خطأ: ½ = ٠٫٥|صح|خطأ"],["٢⁵ − √٤٩ = ؟|٢٥|٣|٣٩","المضاعف المشترك الأصغر للعددين ١٢ و ١٨؟|٣٦|٦|٧٢","صح أم خطأ: ٢٥٪ من ٨٠ = ٢٠|صح|خطأ"],["√٥٠ في أبسط صورة؟|٥√٢|٢√٥|٢٥√٢","٢ أس −٣ = ؟|⅛|−٨|−٦","صح أم خطأ: √٩ + √١٦ = √٢٥|خطأ|صح"]],
+"الجبر":[["س + ٧ = ١٢، س = ؟|٥|١٩|٧","٣س = ٢١، س = ؟|٧|١٨|٦","صح أم خطأ: ٢س + ٣س = ٥س²|خطأ|صح"],["٢س + ٥ = ١٧، س = ؟|٦|١١|١٢","إذا س = ٣ فإن س² + ٢س = ؟|١٥|١٢|١١","صح أم خطأ: س² − ٩ = (س − ٣)²|خطأ|صح"],["حلّا س² − ٥س + ٦ = ٠؟|٢ ، ٣|−٢ ، −٣|١ ، ٦","س + ص = ١٠ ، س − ص = ٤، س = ؟|٧|٣|٦","صح أم خطأ: (س + ٢)² = س² + ٤س + ٤|صح|خطأ"]],
+"الهندسة":[["مجموع زوايا المثلث؟|١٨٠°|٩٠°|٣٦٠°","محيط مربع طول ضلعه ٥؟|٢٠|٢٥|١٠","صح أم خطأ: الزاوية القائمة = ٩٠°|صح|خطأ"],["وتر مثلث قائم ضلعاه ٦ و ٨؟|١٠|١٤|٤٨","مساحة مثلث قاعدته ٨ وارتفاعه ٥؟|٢٠|٤٠|١٣","صح أم خطأ: محيط الدائرة = π نق²|خطأ|صح"],["الزاوية الداخلية للسداسي المنتظم؟|١٢٠°|١٠٨°|١٣٥°","عدد أقطار الشكل السداسي؟|٩|٦|١٢","صح أم خطأ: الزاوية المحيطية في نصف دائرة قائمة|صح|خطأ"]],
+"الاحتمالات":[["احتمال ظهور صورة عند رمي عملة؟|½|¼|١","احتمال ظهور ٦ عند رمي حجر نرد؟|⅙|½|⅓","صح أم خطأ: احتمال حدثٍ ما قد يساوي ٢|خطأ|صح"],["احتمال ظهور عدد أولي على حجر نرد؟|½|⅓|⅔","احتمال ظهور عدد أكبر من ٤ على حجر نرد؟|⅓|½|⅔","صح أم خطأ: كيس به ٣ حمراء و٢ زرقاء، احتمال الأحمر ⅗|صح|خطأ"],["حجرا نرد: احتمال أن المجموع ٧؟|⅙|⅐|⅑","عملتان: احتمال ظهور صورتين؟|¼|½|⅓","صح أم خطأ: احتمال مجموع ١٢ بحجري نرد = ¹⁄₃₆|صح|خطأ"]]};
+const TF=["صح","خطأ"];
+const extra=[
+[["ما ناتج: ١٥ − ٦ ÷ ٣ ؟",["٣","١٣","٩","١٧"],1],["صح أم خطأ: (−٣)² = ٩",TF,0],["ما ناتج: ٢³ × ٢⁴ ÷ ٢⁵ ؟",["٢","٨","٤","١٦"],2]],
+[["إذا كان ٣س = ٢١ فما قيمة س ؟",["٧","١٨","٢٤","٦٣"],0],["صح أم خطأ: (س + ٢)² = س² + ٤",TF,1],["إذا كان س + ص = ١٠ ، س − ص = ٤ فما قيمة س ؟",["٣","٦","١٤","٧"],3]],
+[["ما مساحة مستطيل طوله ٧ سم وعرضه ٤ سم؟",["١١ سم²","٢٢ سم²","٢٨ سم²","١٤ سم²"],2],["صح أم خطأ: قطرا المعين متعامدان",TF,0],["ما مساحة دائرة نصف قطرها ٧ سم؟ (ط = ٢٢/٧)",["٤٤ سم²","١٥٤ سم²","٤٩ سم²","٦١٦ سم²"],1]],
+[["ما احتمال الحدث المستحيل؟",["صفر","½","١","¼"],0],["كيس به ٣ كرات حمراء و٥ زرقاء، ما احتمال سحب كرة حمراء؟",["⅗","⅝","⅓","⅜"],3],["صح أم خطأ: احتمال ظهور صورتين عند رمي عملة مرتين = ¼",TF,0]]];
+const $=id=>document.getElementById(id),teams=[...document.querySelectorAll(".team")];
+let score,turn,left,cur,timer,ok,s,right;
+const ar=n=>n.toLocaleString("ar-EG");
+function paint(){teams.forEach((t,i)=>{t.classList.toggle("on",i===turn);t.querySelector("b").textContent=ar(score[i])})}
+function start(){
+clearInterval(timer);score=[0,0];turn=0;left=12;$("end").textContent="";$("q").style.display="none";$("board").style.display="grid";
+const names=Object.keys(bank);
+$("board").innerHTML=names.map(n=>"<h2>"+n+"</h2>").join("");
+["سهل","متوسط","صعب"].forEach((lv,r)=>names.forEach(n=>{const b=document.createElement("button"),p=(r+1)*100,pool=bank[n][r],q=pool[Math.floor(Math.random()*pool.length)];b.innerHTML=ar(p)+"<br><small>"+lv+"</small>";b.onclick=()=>ask(b,n+"، "+lv,q,p);$("board").append(b)}));
+paint()}
+function tick(){clearInterval(timer);timer=setInterval(()=>{s--;clock();if(!s)finish(false,"انتهى الوقت")},1000)}
+function clock(){$("time").textContent="⏱ "+ar(s)}
+function finish(win,msg){clearInterval(timer);ok=win;[...$("opts").children].forEach(o=>{o.disabled=true;if(o.textContent===right)o.className="good"});$("ans").textContent=msg||(win?"إجابة صحيحة 🎉":"إجابة خاطئة");["show","yes","no","more"].forEach(i=>$(i).hidden=true);$("next").hidden=false}
+function ask(b,info,q,p){
+b.disabled=true;cur=p;ok=false;const[text,...a]=q.split("|"),tf=text.startsWith("صح أم خطأ");right=a[0];
+$("board").style.display="none";$("q").style.display="block";
+$("info").textContent=info+"، "+ar(p)+" نقطة";$("text").textContent=text;$("ans").textContent="";$("opts").innerHTML="";
+const useOpts=tf||$("mc").checked;
+if(useOpts)(tf?["صح","خطأ"]:[...a].sort(()=>Math.random()-.5)).forEach(t=>{const o=document.createElement("button");o.textContent=t;o.onclick=()=>{if(t!==right)o.className="bad";finish(t===right)};$("opts").append(o)});
+$("show").hidden=useOpts;$("yes").hidden=$("no").hidden=$("next").hidden=true;
+s=+$("dur").value;$("more").hidden=!s;$("time").textContent="";clearInterval(timer);if(s){clock();tick()}}
+$("more").onclick=()=>{s+=15;clock();tick()};
+$("show").onclick=()=>{clearInterval(timer);$("ans").textContent="الإجابة: "+right;$("show").hidden=$("more").hidden=true;$("yes").hidden=$("no").hidden=false};
+function done(){
+if(ok)score[turn]+=cur;turn=1-turn;left--;paint();
+$("q").style.display="none";$("board").style.display="grid";
+if(!left){const[a,b]=score;$("end").textContent=a===b?"تعادل! 🤝":"🏆 الفائز: الفريق "+(a>b?"الأول":"الثاني")}}
+$("next").onclick=done;$("yes").onclick=()=>{ok=true;done()};$("no").onclick=()=>{ok=false;done()};$("reset").onclick=start;start();
+</script>
+</body>
+</html>
