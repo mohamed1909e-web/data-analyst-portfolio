@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درس الدالة التربيعية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#080f24,#182b4b);color:#f7f8fc;font-family:Tahoma,Arial,sans-serif}
+main{max-width:920px;margin:auto;padding:22px}.top{color:#f2c66d;letter-spacing:.5px}.hero{padding:18px 0 8px}h1{font-size:clamp(28px,5vw,46px);margin:12px 0}.muted{color:#c1cde0;line-height:1.9}
+.scene{margin:22px 0;padding:clamp(20px,4vw,38px);min-height:390px;background:#10233e;border:1px solid #355071;border-radius:24px;box-shadow:0 18px 45px #0006}
+.num{color:#69d8ef}.scene h2{color:#f2c66d;font-size:clamp(23px,4vw,34px)}.txt{font-size:clamp(17px,2.5vw,22px);line-height:2}
+.formula{direction:ltr;text-align:center;font-size:clamp(22px,4vw,34px);padding:20px;background:#08162a;border:1px solid #365477;border-radius:14px;margin:24px 0}
+canvas{width:100%;max-width:650px;display:block;margin:15px auto;background:#09182c;border-radius:12px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{border:0;border-radius:12px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer;background:#f2c66d;color:#17243a}button.alt{background:#263e60;color:white;border:1px solid #506789}button:disabled{opacity:.4}.progress{height:8px;background:#344966;flex:1;min-width:100px;border-radius:9px;overflow:hidden}.fill{height:100%;background:#69d8ef;width:0}
+</style>
+<main><div class="top">رياضيات • الصف الثالث الإعدادي</div><header class="hero"><h1>رحلة إلى عالم الدالة التربيعية</h1><p class="muted">درس مرئي تفاعلي: تعرّف على القاعدة، المعاملات، الرأس، محور التماثل، واتجاه المنحنى.</p></header>
+<section class="scene"><div class="num" id="n"></div><h2 id="title"></h2><div class="txt" id="txt"></div><div class="formula" id="f"></div><canvas id="graph" width="650" height="260"></canvas></section>
+<div class="controls"><button class="alt" id="prev">السابق</button><button id="voice">▶ استمع للشرح</button><button class="alt" id="next">التالي</button><div class="progress"><div class="fill" id="fill"></div></div></div>
+<p class="muted">زر الاستماع يستخدم الصوت العربي المتاح في متصفحك. يمكنك رفع ملفات HTML إلى GitHub Pages وفتحها كرابط مستقل.</p></main>
+<script>
+const S=[
+["ما الدالة التربيعية؟","هي دالة جبرية أكبر أس للمتغير س فيها هو ٢. وتكتب في الصورة العامة، بشرط ألا يكون معامل س² صفرًا.","د(س) = أ س² + ب س + ج ، أ ≠ ٠","الدالة التربيعية هي دالة من الدرجة الثانية. صورتها العامة دال سين تساوي ألف سين تربيع زائد باء سين زائد جيم، وألف لا تساوي صفرًا."],
+["المعاملات أ ، ب ، ج","في الدالة ٣س² − ٤س + ٢: أ = ٣، ب = −٤، ج = ٢. انتبه إلى إشارة كل معامل.","أ = ٣   •   ب = −٤   •   ج = ٢","في المثال ألف تساوي ثلاثة، وباء تساوي سالب أربعة، وجيم تساوي اثنين."],
+["حساب قيمة الدالة","إذا كانت د(س) = س² + ٢، فإن د(٣) = ٣² + ٢ = ١١. نعوّض عن س بالعدد المطلوب ثم نحسب.","د(٣) = ٣² + ٢ = ١١","لحساب دال ثلاثة، نعوض بثلاثة مكان سين: ثلاثة تربيع زائد اثنين، والناتج أحد عشر."],
+["اتجاه فتحة المنحنى","الرسم البياني للدالة التربيعية قطع مكافئ. إذا كان أ موجبًا يفتح لأعلى، وإذا كان أ سالبًا يفتح لأسفل.","أ > ٠  ↗   |   أ < ٠  ↘","إذا كان معامل سين تربيع موجبًا يفتح القطع المكافئ لأعلى، وإذا كان سالبًا يفتح لأسفل."],
+["الرأس ومحور التماثل","في د(س) = (س − ٢)² + ٣ يكون الرأس (٢ ، ٣)، ومحور التماثل هو المستقيم س = ٢. الرأس نقطة تغيّر اتجاه المنحنى.","الرأس (٢ ، ٣)   •   س = ٢","في صيغة الرأس، العددان داخل القوس وخارجه يساعداننا على تحديد الرأس. الرأس اثنان وثلاثة ومحور التماثل سين تساوي اثنين."],
+["التقاطع مع المحورين","لإيجاد التقاطع مع محور الصادات نضع س = ٠. ولإيجاد التقاطع مع محور السينات نحل المعادلة د(س) = ٠.","محور الصادات: س = ٠   |   محور السينات: د(س) = ٠","للتقاطع مع محور الصادات نضع سين تساوي صفرًا. وللتقاطع مع محور السينات نساوي الدالة بالصفر ونحل."],
+["مراجعة سريعة","تذكّر: حدّد أ وب وج، عوّض لحساب القيم، اعرف اتجاه الفتحة من إشارة أ، ثم حدّد الرأس ومحور التماثل والتقاطعات. حان وقت التدريب!","افهم القاعدة ← طبّق ← ارسم","أحسنت. راجع المفاهيم ثم انتقل إلى اللعبة التعليمية واختبر فهمك."]
+];let i=0,playing=false;const $=x=>document.getElementById(x);
+function graph(){let c=$("graph"),g=c.getContext("2d"),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle="#263f5e";for(let x=25;x<w;x+=25){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=20;y<h;y+=25){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}g.strokeStyle="#9bb4cc";g.lineWidth=2;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.moveTo(w/2,0);g.lineTo(w/2,h);g.stroke();g.strokeStyle="#69d8ef";g.lineWidth=4;g.beginPath();for(let px=0;px<=w;px++){let x=(px-w/2)/55, yy=x*x*22;if(i===3)yy=-yy;if(i===4)yy=(x-.7)*(x-.7)*22+30;let py=h/2-yy;if(px===0)g.moveTo(px,py);else g.lineTo(px,py)}g.stroke()}
+function stop(){if(window.speechSynthesis)speechSynthesis.cancel();playing=false;$("voice").textContent="▶ استمع للشرح"}
+function show(){let s=S[i];$("n").textContent="المشهد "+(i+1)+" من "+S.length;$("title").textContent=s[0];$("txt").textContent=s[1];$("f").textContent=s[2];$("fill").style.width=((i+1)/S.length*100)+"%";$("prev").disabled=i===0;$("next").disabled=i===S.length-1;graph()}
+$("prev").onclick=()=>{stop();i--;show()};$("next").onclick=()=>{stop();i++;show()};$("voice").onclick=()=>{if(!window.speechSynthesis){alert("الصوت غير مدعوم في هذا المتصفح");return}if(playing){stop();return}stop();let u=new SpeechSynthesisUtterance(S[i][3]);u.lang="ar-EG";u.rate=.9;u.onend=stop;playing=true;$("voice").textContent="■ إيقاف الصوت";speechSynthesis.speak(u)};show();
+</script></html>

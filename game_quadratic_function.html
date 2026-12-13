@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة الدالة التربيعية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#080f24,#182b4b);color:#f7f8fc;font-family:Tahoma,Arial,sans-serif}main{max-width:820px;margin:auto;padding:22px}.head{text-align:center;padding:16px}.gold{color:#f2c66d}.muted{color:#bfcbde;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat,.card{background:#142542;border:1px solid #3b5274;border-radius:18px;padding:17px}.stat{text-align:center;color:#c5d2e4}.stat b{display:block;color:#69d8ef;font-size:25px;margin-top:6px}.card{padding:clamp(18px,4vw,30px)}.q{font-size:clamp(20px,3vw,27px);line-height:1.8;margin:15px 0}.answers{display:grid;gap:10px}.ans{background:#213858;color:white;border:1px solid #496386;border-radius:12px;padding:15px;text-align:right;font-size:17px;font-family:inherit;cursor:pointer}.ans:hover:not(:disabled){border-color:#f2c66d}.ans:disabled{cursor:default}.good{background:#175244;border-color:#53d2a4}.bad{background:#612f40;border-color:#ff8797}.feedback{min-height:58px;color:#c8d4e5;line-height:1.8;padding:12px 0}.actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}button.main{border:0;border-radius:12px;padding:13px 20px;background:#f2c66d;color:#17243a;font-weight:bold;font-size:16px;cursor:pointer}button.alt{background:#294366;color:white;border:1px solid #526d91}button:disabled{opacity:.4}.bar{height:8px;background:#304461;border-radius:9px;margin:18px 0;overflow:hidden}.fill{height:100%;background:#69d8ef;width:0}.hidden{display:none}.result{text-align:center}.result h2{color:#f2c66d}.score{font-size:44px;color:#69d8ef;font-weight:bold}@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.actions button{flex:1}}
+</style>
+<main><header class="head"><div class="gold">🎯 تحدي الرياضيات</div><h1>مغامرة الدالة التربيعية</h1><p class="muted">جاوب عن ١٠ أسئلة، واجمع النقاط، واكتشف مستواك!</p></header>
+<div class="stats"><div class="stat">السؤال<b id="count">١ / ١٠</b></div><div class="stat">النقاط<b id="score">٠</b></div><div class="stat">الصحيحة<b id="right">٠</b></div></div><div class="bar"><div class="fill" id="fill"></div></div>
+<section class="card" id="quiz"><div class="gold" id="label"></div><div class="q" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">اختر الإجابة الصحيحة.</div><div class="actions"><button class="main alt" id="restart">إعادة اللعبة</button><button class="main" id="next" disabled>التالي ←</button></div></section>
+<section class="card result hidden" id="result"><h2>انتهى التحدي!</h2><p>نتيجتك</p><div class="score" id="final"></div><p class="muted" id="message"></p><button class="main" id="again">العب مرة أخرى</button></section>
+<p class="muted" style="text-align:center;font-size:13px">كل إجابة صحيحة = ١٠ نقاط.</p></main>
+<script>
+const Q=[
+["ما الشرط الأساسي في د(س)=أ س²+ب س+ج؟",["أ = ٠","أ ≠ ٠","ب = ٠","ج = ٠"],1,"لأن معامل س² يجب ألا يساوي صفرًا."],
+["في ٤س² − ٣س + ٧، ما قيمة ب؟",["٤","٣","−٣","٧"],2,"ب هو معامل س، وقيمته −٣."],
+["إذا كانت د(س)=س²+٢، فما د(٣)؟",["٥","٩","١١","١٣"],2,"٣² + ٢ = ٩ + ٢ = ١١."],
+["إذا كان أ موجبًا، يفتح المنحنى:",["لأعلى","لأسفل","يمينًا","يسارًا"],0,"المعامل الموجب يجعل القطع المكافئ مفتوحًا لأعلى."],
+["إذا كان أ سالبًا، يفتح المنحنى:",["لأعلى","لأسفل","يمينًا","لا يفتح"],1,"المعامل السالب يجعل القطع المكافئ مفتوحًا لأسفل."],
+["رأس د(س)=(س−٢)²+٣ هو:",["(−٢،٣)","(٢،٣)","(٢،−٣)","(٣،٢)"],1,"في صيغة الرأس يكون الرأس (٢،٣)."],
+["محور تماثل المنحنى السابق:",["س=٣","س=−٢","س=٢","ص=٢"],2,"محور التماثل يمر برأس المنحنى، ومعادلته س=٢."],
+["قيمة د(٠) للدالة ٢س²−٥س+٤:",["٢","−٥","٤","٠"],2,"بالتعويض بس=٠ يتبقى الحد الثابت ٤."],
+["أي مما يلي ليس دالة تربيعية؟",["س²+١","−٢س²+٣","٥س−١","٣س²−س"],2,"٥س−١ دالة خطية، أعلى أس فيها ١."],
+["جذرا س²−٥س+٦=٠ هما:",["١ و٦","٢ و٣","−٢ و−٣","١ و٥"],1,"نحلل: (س−٢)(س−٣)=٠، إذن الجذران ٢ و٣."]
+];let i=0,score=0,right=0,locked=false;const $=id=>document.getElementById(id);const ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[+d]);
+function load(){locked=false;let q=Q[i];$("count").textContent=ar(i+1)+" / ١٠";$("label").textContent="السؤال "+ar(i+1);$("question").textContent=q[0];$("answers").innerHTML="";$("feedback").textContent="اختر الإجابة الصحيحة.";$("next").disabled=true;$("next").textContent=i===9?"عرض النتيجة":"التالي ←";$("fill").style.width=(i/10*100)+"%";q[1].forEach((a,k)=>{let b=document.createElement("button");b.className="ans";b.textContent=a;b.onclick=()=>answer(k,b);$("answers").appendChild(b)});$("score").textContent=ar(score);$("right").textContent=ar(right)}
+function answer(k,chosen){if(locked)return;locked=true;let q=Q[i],buttons=[...$("answers").children];buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add("good")});if(k===q[2]){score+=10;right++;$("feedback").textContent="إجابة صحيحة! "+q[3]}else{chosen.classList.add("bad");$("feedback").textContent="حاول مرة أخرى في المرة القادمة. "+q[3]}$("score").textContent=ar(score);$("right").textContent=ar(right);$("fill").style.width=((i+1)/10*100)+"%";$("next").disabled=false}
+function finish(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("final").textContent=ar(score)+" / ١٠٠";$("message").textContent=score>=80?"ممتاز! أنت متمكن من الدرس.":score>=50?"أداء جيد، راجع بعض النقاط ثم أعد المحاولة.":"راجع الدرس التعليمي ثم حاول مرة أخرى. أنت تستطيع!"}
+function reset(){i=0;score=0;right=0;$("quiz").classList.remove("hidden");$("result").classList.add("hidden");load()}
+$("next").onclick=()=>{if(!locked)return;if(i<9){i++;load()}else finish()};$("restart").onclick=reset;$("again").onclick=reset;load();
+</script></html>
