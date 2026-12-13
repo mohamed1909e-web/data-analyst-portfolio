@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي محمد علي | لعبة تعليمية</title>
+<style>
+:root{--bg:#0e2724;--panel:#173a34;--gold:#d1aa59;--cream:#f7f1e1;--muted:#cbd6ca;--good:#75c69a;--bad:#e58d82}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#244c43,var(--bg) 55%);font-family:Tahoma,Arial,sans-serif;color:var(--cream);padding:24px}
+main{max-width:850px;margin:30px auto}.top{text-align:center;margin-bottom:24px}.top small{color:var(--gold)}h1{font-size:clamp(28px,5vw,44px);margin:10px 0}.top p{color:var(--muted);line-height:1.8}
+.card{background:linear-gradient(145deg,#1a4038,#102b27);border:1px solid #597467;border-radius:22px;padding:clamp(20px,5vw,38px);box-shadow:0 20px 55px #0005}
+.meta{display:flex;justify-content:space-between;color:var(--gold);font-size:14px;margin-bottom:18px}.track{height:8px;background:#40594f;border-radius:9px;overflow:hidden;margin-bottom:28px}.fill{height:100%;background:var(--gold);width:0;transition:.3s}
+h2{font-size:clamp(21px,4vw,29px);line-height:1.6;margin:0 0 22px}.answers{display:grid;gap:12px}.answer{width:100%;text-align:right;background:#24483f;color:var(--cream);border:1px solid #668074;border-radius:13px;padding:16px;font-size:17px;cursor:pointer;transition:.2s}.answer:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}.answer:disabled{cursor:default;opacity:.9}.answer.correct{border-color:var(--good);background:#214b3b}.answer.wrong{border-color:var(--bad);background:#50312f}
+.feedback{min-height:55px;padding:15px 4px;color:var(--muted);line-height:1.8}.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--gold);border-radius:30px;padding:12px 22px;background:transparent;color:var(--cream);cursor:pointer;font-size:16px}.btn.primary{background:var(--gold);color:#17231e;font-weight:bold}.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center}.score{font-size:64px;color:var(--gold);font-weight:bold;margin:12px}.hidden{display:none}.hint{font-size:13px;color:#aebdb3;margin-top:18px}
+</style></head>
+<body><main>
+<header class="top"><small>لعبة مراجعة تفاعلية</small><h1>تحدي محمد علي وبناء الدولة الحديثة</h1><p>اختبر معلوماتك بعد مشاهدة الدرس. اختر إجابة واحدة لكل سؤال، واجمع أكبر عدد من النقاط!</p></header>
+<section class="card" id="quiz">
+<div class="meta"><span id="qcount">السؤال 1 من 10</span><span>⭐ النقاط: <b id="score">0</b></span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+<h2 id="question"></h2><div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite">اختر الإجابة الصحيحة.</div>
+<div class="actions"><button class="btn" id="restart">إعادة من البداية</button><button class="btn primary" id="next" disabled>السؤال التالي ←</button></div>
+<p class="hint">معلومة: بعد اختيار الإجابة ستظهر لك تغذية راجعة قصيرة تساعدك على تثبيت المعلومة.</p>
+</section>
+<section class="card result hidden" id="result"><small style="color:var(--gold)">انتهى التحدي!</small><h2>أحسنت، لقد أكملت اللعبة</h2><div class="score" id="finalscore">0/10</div><p id="message" style="color:var(--muted);line-height:1.8"></p><button class="btn primary" id="again">العب مرة أخرى</button></section>
+</main>
+<script>
+const questions=[
+{q:"في أي عام تولى محمد علي حكم مصر؟",a:["1798","1805","1840","1882"],c:1,e:"تولى محمد علي الحكم سنة 1805 بعد صراع سياسي."},
+{q:"كان محمد علي واليًا لمصر في إطار أي دولة؟",a:["الدولة العثمانية","الدولة العباسية","الدولة الأموية","الدولة الفاطمية"],c:0,e:"كان واليًا لمصر التابعة اسميًا للدولة العثمانية."},
+{q:"ما الهدف الأساسي من إنشاء المدارس العسكرية؟",a:["تعليم الفنون فقط","تخريج ضباط وعناصر مؤهلة للجيش","إلغاء الجيش","تعليم الزراعة وحدها"],c:1,e:"اهتم بإعداد كوادر عسكرية مدربة ومنظمة."},
+{q:"أي المحاصيل التجارية ارتبط بالتوسع في زراعته في عصر محمد علي؟",a:["الكاكاو","القطن","البن","الشاي"],c:1,e:"كان القطن من أهم المحاصيل التجارية التي اهتمت بها الدولة."},
+{q:"ما المقصود بنظام الاحتكار في الاقتصاد؟",a:["ترك التجارة بلا تنظيم","سيطرة الدولة على شراء وبيع عدد من المحاصيل","منع الزراعة تمامًا","إلغاء الضرائب"],c:1,e:"منح الاحتكار الدولة دورًا مباشرًا في شراء المحاصيل وبيعها."},
+{q:"أي من الآتي يُعد من مظاهر تحديث التعليم؟",a:["إغلاق المدارس","إيقاف الترجمة","إرسال بعثات علمية إلى أوروبا","منع تعلم الطب"],c:2,e:"أُرسلت بعثات علمية للاستفادة من المعارف والخبرات الحديثة."},
+{q:"ما نوع الجيش الذي سعى محمد علي إلى إنشائه؟",a:["جيش نظامي حديث","قوة قبلية فقط","جيش بلا تدريب","أسطول تجاري فقط"],c:0,e:"عمل على إنشاء جيش نظامي يعتمد على التدريب والتنظيم."},
+{q:"أي من المناطق امتد إليها نفوذ محمد علي؟",a:["السودان","الأندلس","الهند","اليابان"],c:0,e:"امتد نفوذه إلى السودان ومناطق أخرى في الجزيرة العربية وبلاد الشام."},
+{q:"ما نتيجة تسوية عام 1840 بصورة عامة؟",a:["توسيع حملاته بلا قيود","تقليص طموحاته العسكرية والإقليمية","إلغاء الزراعة","نقل العاصمة إلى باريس"],c:1,e:"حدّت التسوية الدولية من توسعه العسكري وأقرت حكم أسرته لمصر بصورة وراثية."},
+{q:"أي تقييم هو الأكثر توازنًا لتجربة محمد علي؟",a:["إنجازات بلا أي تحديات","فشل كامل دون تغيير","تحديث مؤسسات الدولة مع وجود أعباء اجتماعية وسياسية","لم يهتم بالتعليم أو الجيش"],c:2,e:"شهد العصر تحديثًا واسعًا، لكنه ارتبط أيضًا بالتجنيد والضرائب والاحتكار ومركزية السلطة."}
+];
+let i=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){answered=false;const x=questions[i];$("qcount").textContent=`السؤال ${i+1} من ${questions.length}`;$("score").textContent=score;$("fill").style.width=(i/questions.length*100)+"%";$("question").textContent=x.q;$("answers").innerHTML="";$("feedback").textContent="اختر الإجابة الصحيحة.";$("feedback").className="feedback";$("next").disabled=true;$("next").textContent=i===questions.length-1?"عرض النتيجة":"السؤال التالي ←";
+x.a.forEach((a,n)=>{const b=document.createElement("button");b.className="answer";b.textContent=a;b.onclick=()=>choose(n);$("answers").appendChild(b);});}
+function choose(n){if(answered)return;answered=true;const x=questions[i],buttons=[...$("answers").children];buttons.forEach((b,k)=>{b.disabled=true;if(k===x.c)b.classList.add("correct");if(k===n&&n!==x.c)b.classList.add("wrong");});if(n===x.c){score++;$("feedback").textContent="إجابة صحيحة! "+x.e;$("feedback").className="feedback good";}else{$("feedback").textContent="ليست الإجابة الصحيحة. "+x.e;$("feedback").className="feedback bad";}$("score").textContent=score;$("next").disabled=false;}
+function finish(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("finalscore").textContent=score+"/"+questions.length;$("message").textContent=score>=8?"ممتاز! لديك فهم قوي لموضوع الدرس.":score>=5?"أداء جيد. راجع المشاهد التي تحتاج إلى تثبيت معلوماتها ثم حاول مرة أخرى.":"لا بأس! أعد مشاهدة الدرس وجرب التحدي مرة أخرى لتحسين نتيجتك.";}
+$("next").onclick=()=>{if(!answered)return;if(i<questions.length-1){i++;render();}else finish();};
+function restart(){i=0;score=0;$("quiz").classList.remove("hidden");$("result").classList.add("hidden");render();}
+$("restart").onclick=restart;$("again").onclick=restart;render();
+</script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد علي وبناء الدولة الحديثة | درس مرئي</title>
+<style>
+:root{--bg:#0e2724;--panel:#173a34;--gold:#d1aa59;--cream:#f7f1e1;--muted:#cbd6ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 15%,#244c43,var(--bg) 55%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:18px 5vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #49645b}
+.brand{color:var(--gold);font-weight:bold}.wrap{max-width:1050px;margin:28px auto;padding:0 18px}
+.player{background:#091a18;border:1px solid #547066;border-radius:22px;overflow:hidden;box-shadow:0 20px 55px #0006}
+.screen{min-height:440px;padding:45px 7%;display:flex;flex-direction:column;justify-content:center;position:relative;background:linear-gradient(135deg,#173a34,#0c211f)}
+.kicker{color:var(--gold);font-size:14px;letter-spacing:1px}.screen h1{font-size:clamp(30px,5vw,54px);line-height:1.35;margin:18px 0}.screen p{font-size:clamp(18px,2.4vw,25px);line-height:1.9;color:var(--muted);max-width:850px}
+.big-number{position:absolute;left:6%;top:10%;font-size:100px;color:#d1aa591c;font-weight:bold}
+.controls{padding:18px 22px;background:#102b27}.progress{height:7px;background:#3d554d;border-radius:9px;overflow:hidden;margin-bottom:16px;cursor:pointer}.bar{height:100%;width:0;background:var(--gold);transition:width .3s}
+.control-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--gold);background:transparent;color:var(--cream);padding:11px 18px;border-radius:30px;cursor:pointer;font-size:15px}.btn.primary{background:var(--gold);color:#17231e;font-weight:bold}.btn:hover{filter:brightness(1.12)}.time{color:var(--muted);font-size:13px;margin-right:auto}
+.caption{margin:20px 4px;color:var(--muted);line-height:1.8}.note{color:#aebdb3;font-size:13px;margin-top:12px}
+@media(max-width:600px){.screen{min-height:400px;padding:35px 24px}.big-number{font-size:70px}.time{width:100%;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">درس تاريخي تفاعلي</div><div>التاريخ الحديث لمصر</div></header>
+<main class="wrap">
+<section class="player" aria-label="مشغل الدرس المرئي">
+<div class="screen" id="screen">
+<div class="big-number" id="number">01</div>
+<div class="kicker" id="kicker">مقدمة</div>
+<h1 id="title">محمد علي وبناء الدولة الحديثة</h1>
+<p id="body">رحلة قصيرة نتعرف فيها كيف بدأت مرحلة جديدة في تاريخ مصر خلال القرن التاسع عشر.</p>
+</div>
+<div class="controls">
+<div class="progress" id="progress" title="انتقل داخل الدرس"><div class="bar" id="bar"></div></div>
+<div class="control-row">
+<button class="btn primary" id="play">▶ تشغيل الدرس</button>
+<button class="btn" id="prev">السابق</button>
+<button class="btn" id="next">التالي ←</button>
+<button class="btn" id="voice">🔊 تشغيل التعليق الصوتي</button>
+<span class="time" id="counter">المشهد 1 من 8</span>
+</div>
+<div class="note">يمكنك تشغيل التعليق الصوتي من زر الصوت. يعتمد الصوت على خاصية القراءة المتاحة في متصفحك.</div>
+</div>
+</section>
+<p class="caption">شاهد المشاهد بالترتيب، واستخدم أزرار التشغيل والتنقل لمراجعة الأفكار الأساسية.</p>
+</main>
+<script>
+const scenes=[
+{tag:"المقدمة",title:"محمد علي وبناء الدولة الحديثة",body:"في أوائل القرن التاسع عشر، بدأت مصر مرحلة تحول كبيرة. ارتبط هذا التحول بمحمد علي، الذي سعى إلى بناء دولة قوية ذات جيش وإدارة واقتصاد أكثر تنظيمًا.",voice:"في أوائل القرن التاسع عشر بدأت مصر مرحلة تحول كبيرة. ارتبط هذا التحول بمحمد علي الذي سعى إلى بناء دولة قوية ذات جيش وإدارة واقتصاد أكثر تنظيما."},
+{tag:"الوصول إلى الحكم",title:"كيف تولى محمد علي حكم مصر؟",body:"وصل محمد علي إلى مصر ضمن القوات العثمانية. وبعد صراع سياسي بين القوى الموجودة في البلاد، تولى الحكم سنة 1805، وأصبح واليًا لمصر في إطار الدولة العثمانية.",voice:"وصل محمد علي إلى مصر ضمن القوات العثمانية. وبعد صراع سياسي بين القوى الموجودة في البلاد، تولى الحكم سنة ألف وثمانمائة وخمسة، وأصبح واليا لمصر في إطار الدولة العثمانية."},
+{tag:"الإدارة",title:"بناء دولة مركزية",body:"عمل على تقوية سلطة الدولة وتنظيم الدواوين والجهاز الإداري. وأصبحت القرارات والموارد تُدار بدرجة أكبر من المركزية، بما يساعد على تنفيذ مشروعاته.",voice:"عمل محمد علي على تقوية سلطة الدولة وتنظيم الدواوين والجهاز الإداري. وأصبحت القرارات والموارد تدار بدرجة أكبر من المركزية."},
+{tag:"الجيش والأسطول",title:"جيش نظامي وأسطول قوي",body:"أنشأ جيشًا نظاميًا حديثًا، واهتم بالتدريب والمدارس العسكرية والتسليح. كما طوّر الأسطول والترسانات، واعتمد في بناء الجيش بدرجة كبيرة على التجنيد الإلزامي.",voice:"أنشأ جيشا نظاميا حديثا، واهتم بالتدريب والمدارس العسكرية والتسليح. كما طور الأسطول والترسانات، واعتمد في بناء الجيش بدرجة كبيرة على التجنيد الإلزامي."},
+{tag:"الاقتصاد والزراعة",title:"الزراعة والاحتكار",body:"طوّر مشروعات الري واهتم بالمحاصيل التجارية، ومنها القطن. وطبّق نظام الاحتكار الذي مكّن الدولة من التحكم في شراء بعض المحاصيل وبيعها، لكنه قيّد حرية المنتجين وزاد أعباء فئات من الفلاحين.",voice:"طور مشروعات الري واهتم بالمحاصيل التجارية ومنها القطن. وطبق نظام الاحتكار الذي مكن الدولة من التحكم في شراء بعض المحاصيل وبيعها، لكنه قيد حرية المنتجين وزاد أعباء فئات من الفلاحين."},
+{tag:"الصناعة والتعليم",title:"مصانع ومدارس وبعثات",body:"أنشأ مصانع حكومية لتلبية احتياجات الدولة، وافتتح مدارس متخصصة لتخريج الأطباء والمهندسين والضباط. كما أرسل بعثات إلى أوروبا وشجّع الترجمة ونقل العلوم.",voice:"أنشأ مصانع حكومية لتلبية احتياجات الدولة، وافتتح مدارس متخصصة لتخريج الأطباء والمهندسين والضباط. كما أرسل بعثات إلى أوروبا وشجع الترجمة ونقل العلوم."},
+{tag:"التوسع والعلاقات الخارجية",title:"طموح إقليمي وتحديات دولية",body:"امتد نفوذه إلى مناطق مثل السودان وبلاد الشام والجزيرة العربية. وأدى اتساع قوته إلى صدام مع الدولة العثمانية وتدخل القوى الأوروبية، ثم جاءت تسوية 1840 لتحد من توسعه العسكري.",voice:"امتد نفوذه إلى مناطق مثل السودان وبلاد الشام والجزيرة العربية. وأدى اتساع قوته إلى صدام مع الدولة العثمانية وتدخل القوى الأوروبية، ثم جاءت تسوية ألف وثمانمائة وأربعين لتحد من توسعه العسكري."},
+{tag:"الخلاصة",title:"ماذا نتذكر من التجربة؟",body:"أسهم عصر محمد علي في بناء مؤسسات عسكرية وإدارية وتعليمية واقتصادية جديدة. لكن التحديث ارتبط أيضًا بالتجنيد والضرائب والاحتكار ومركزية السلطة. لذلك ينبغي تقييم التجربة بإنجازاتها وتكاليفها معًا.",voice:"أسهم عصر محمد علي في بناء مؤسسات عسكرية وإدارية وتعليمية واقتصادية جديدة. لكن التحديث ارتبط أيضا بالتجنيد والضرائب والاحتكار ومركزية السلطة. لذلك ينبغي تقييم التجربة بإنجازاتها وتكاليفها معا."}
+];
+let index=0,playing=false,timer=null;
+const $=id=>document.getElementById(id);
+function render(){const s=scenes[index];$("kicker").textContent=s.tag;$("title").textContent=s.title;$("body").textContent=s.body;$("number").textContent=String(index+1).padStart(2,"0");$("counter").textContent=`المشهد ${index+1} من ${scenes.length}`;$("bar").style.width=((index+1)/scenes.length*100)+"%";}
+function stop(){playing=false;clearInterval(timer);$("play").textContent="▶ تشغيل الدرس";}
+function go(n){index=Math.max(0,Math.min(scenes.length-1,n));render();if(index===scenes.length-1)stop();}
+function speak(){if(!("speechSynthesis"in window)){alert("متصفحك لا يدعم القراءة الصوتية. يمكنك متابعة النص المكتوب.");return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(scenes[index].voice);u.lang="ar-EG";u.rate=.92;speechSynthesis.speak(u);}
+$("next").onclick=()=>go(index+1);$("prev").onclick=()=>go(index-1);$("voice").onclick=speak;
+$("play").onclick=()=>{if(playing){stop();return;}playing=true;$("play").textContent="⏸ إيقاف مؤقت";go(index);timer=setInterval(()=>{if(index<scenes.length-1)go(index+1);else stop();},6500);};
+$("progress").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.min(scenes.length-1,Math.floor((e.clientX-r.left)/r.width*scenes.length)));};
+render();
+</script>
+</body></html>
